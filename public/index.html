@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xunfei ASR & TTS Test Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Xunfei Intelligence Tool</h1>
+            <p>ASR and TTS functionality verification</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('asr')">ASR (Voice to Text)</button>
+            <button class="tab-btn" onclick="showTab('tts')">TTS (Text to Voice)</button>
+        </div>
+
+        <main>
+            <!-- ASR Section -->
+            <section id="asr-tab" class="tab-content active">
+                <div class="card">
+                    <h2>Rapid Transcription</h2>
+                    <div class="upload-area" id="drop-zone">
+                        <input type="file" id="asr-file" accept=".wav,.mp3,.m4a" hidden>
+                        <div class="upload-icon">🎙️</div>
+                        <p>Click or drag audio file here (.wav, .mp3, .m4a)</p>
+                        <div id="file-name" class="file-name"></div>
+                    </div>
+                    <button id="asr-btn" class="primary-btn">Upload & Transcribe</button>
+
+                    <div class="status-container" id="asr-status-container" style="display:none;">
+                        <span class="status-dot"></span>
+                        <span id="asr-status-text">Ready</span>
+                    </div>
+
+                    <div class="result-area">
+                        <label>Transcription Result:</label>
+                        <div id="asr-result" class="text-display">The result will appear here...</div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 24px;">
+                    <h2>Real-time Voice Input</h2>
+                    <div class="control-group">
+                        <button id="rt-asr-btn" class="primary-btn outline">🎤 Start Recording</button>
+                    </div>
+
+                    <div class="status-container" id="rt-asr-status-container" style="display:none;">
+                        <span class="status-dot recording"></span>
+                        <span id="rt-asr-status-text">Recording...</span>
+                    </div>
+
+                    <div class="result-area">
+                        <label>Real-time Transcription:</label>
+                        <div id="rt-asr-result" class="text-display">Speak into your microphone...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TTS Section -->
+            <section id="tts-tab" class="tab-content">
+                <div class="card">
+                    <h2>Online Speech Synthesis</h2>
+                    <textarea id="tts-text"
+                        placeholder="Enter text to synthesize... (e.g., Hello, this is a test of Xunfei TTS)"></textarea>
+
+                    <div class="control-group">
+                        <button id="tts-btn" class="primary-btn">Generate & Play</button>
+                    </div>
+
+                    <div id="tts-audio-container" class="audio-container" style="display:none;">
+                        <audio id="tts-player" controls></audio>
+                    </div>
+
+                    <div id="tts-error" class="error-msg"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Xunfei API Test Tool</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
